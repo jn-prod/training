@@ -16,7 +16,7 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 ## Outils
 
 - [Skill training](https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md) : la procédure complète au format Agent Skills (SKILL.md), distribution unique — pas de zip
-- [Contrat de données](https://raw.githubusercontent.com/jn-prod/training/master/contrat.md) : consommé/produit, marqueurs, score neutre, connexion, consentement, licences, état transitoire
+- [Contrat de données](https://raw.githubusercontent.com/jn-prod/training/master/contrat.md) : consommé/produit, marqueurs, score neutre, connexion, consentement, licences
 - [Schéma d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json) : JSON Schema du JSON normalisé présenté par l'hôte
 - [Exemple d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.example.json) : un JSON conforme au schéma
 
