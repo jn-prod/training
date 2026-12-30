@@ -109,7 +109,8 @@ don't restate it.
   public comments) in **English**; translations under `/fr`. Code and identifiers English.
 - **Zero infra:** no server, no telemetry, no network calls outside an injected fetch.
   Everything runs on the user's machine.
-- **License:** Apache-2.0. The moat is the method, the voice, and distribution — not the code.
+- **License:** code and schema MIT (`LICENSE`), content CC BY 4.0 (`LICENSE-DATA`). The moat is the method and the voice — not the code.
+- **Data contract:** external-memory model — see `contrat.md` (normalized JSON presented by the host LLM, skill-only distribution, `llms.txt` surface). Product-mode code still in the tree is transitional and out of contract (issue #156).
 
 ---
 

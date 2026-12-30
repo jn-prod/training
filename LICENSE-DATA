@@ -1,0 +1,17 @@
+Contenus du domaine Training
+Copyright (c) 2026 Nicolas Jouanno
+
+Les contenus de ce dépôt (skills/, llms.txt, docs/, contrat.md, méthode et
+documentation) sont mis à disposition sous licence
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode.fr
+
+Attribution : « Training — Nicolas Jouanno,
+https://github.com/jn-prod/training ».
+
+Exceptions :
+- Les citations de textes tiers restent soumises aux conditions de leurs
+  auteurs ; elles sont reproduites à titre de citation.
+
+Le code (src/, scripts/) et le schéma d'entrée (schemas/) sont sous licence
+MIT : voir LICENSE.

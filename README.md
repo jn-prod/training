@@ -125,6 +125,20 @@ Built by Nicolas Jouanno — see **[`author.md`](author.md)** (who I am, my trai
 I stopped developing feezify in September 2026. The code, the method and the docs stay
 open: read them, judge them, fork them.
 
+## Data contract (external-memory model)
+
+Training is a competence only: the user declares their sources to their LLM,
+the host LLM connects and presents a normalized JSON input, and the domain
+returns a dated read proposed to the user's external memory. Contract:
+[`contrat.md`](contrat.md) · input schema:
+[`schemas/training-input.schema.json`](schemas/training-input.schema.json) ·
+single skill: [`skills/training/SKILL.md`](skills/training/SKILL.md) ·
+surface: [`llms.txt`](llms.txt). The product-mode code still in this tree
+(adapters, tokens, core template, zip) is transitional and out of contract —
+see issue #156.
+
 ## License
 
-[Apache-2.0](LICENSE). The moat is the method, the voice, and distribution — not the code.
+Code and schema: [MIT](LICENSE). Content (skill, method, `llms.txt`,
+contract, docs): [CC BY 4.0](LICENSE-DATA), attribution « Training — Nicolas
+Jouanno ». The moat is the method and the voice — not the code.

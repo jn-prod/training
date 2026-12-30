@@ -1,0 +1,22 @@
+{
+  "format": "1.0",
+  "date": "2026-06-29",
+  "profile": { "maxHr": 190, "thresholdHr": 165, "ftp": 250, "faimNormal": 3, "soifNormal": 3 },
+  "activities": [
+    { "date": "2026-06-28", "sport": "Ride", "movingTimeSec": 7200, "avgHr": 135, "power": 180, "np": 195 },
+    { "date": "2026-06-27", "sport": "Run", "movingTimeSec": 3600, "rpe": 6 }
+  ],
+  "journal": [
+    {
+      "date": "2026-06-29",
+      "intent": "training",
+      "markers": { "sommeil": 4, "recuperation": 4, "lassitude": 4, "humeur": 4, "stress": 4, "faim": 3, "soif": 3 },
+      "blessure": false,
+      "maladie": false,
+      "narrative": "Jambes correctes, nuit courte mais réparatrice."
+    }
+  ],
+  "objectives": [
+    { "name": "Bloc de charge", "sport": "Ride", "startDate": "2026-06-22", "endDate": "2026-07-05", "kind": "camp" }
+  ]
+}

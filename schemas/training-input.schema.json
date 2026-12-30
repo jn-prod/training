@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json",
+  "title": "training — entrée normalisée présentée par le LLM hôte",
+  "description": "Contrat d'entrée du domaine training (compétence seule, modèle mémoire externe). L'hôte lit les sources déclarées par l'utilisateur, traduit en ce JSON et le présente. Licence MIT (code et schéma). Voir contrat.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "date", "profile", "activities", "journal", "objectives"],
+  "properties": {
+    "format": { "const": "1.0" },
+    "date": { "$ref": "#/$defs/date", "description": "Jour lu." },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxHr", "faimNormal", "soifNormal"],
+      "properties": {
+        "maxHr": { "type": "number", "exclusiveMinimum": 0 },
+        "thresholdHr": { "type": "number", "exclusiveMinimum": 0 },
+        "ftp": { "type": "number", "exclusiveMinimum": 0 },
+        "faimNormal": { "$ref": "#/$defs/marker", "description": "Normale personnelle 1-5 ; faim est lue en écart à cette normale." },
+        "soifNormal": { "$ref": "#/$defs/marker", "description": "Normale personnelle 1-5 ; soif est lue en écart à cette normale." }
+      }
+    },
+    "activities": {
+      "type": "array",
+      "description": "Activités normalisées par l'hôte, idéalement ~200 jours avant date jusqu'à date.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "sport", "movingTimeSec"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "sport": { "$ref": "#/$defs/sport" },
+          "movingTimeSec": { "type": "number", "minimum": 0 },
+          "avgHr": { "type": "number", "exclusiveMinimum": 0 },
+          "power": { "type": "number", "minimum": 0 },
+          "np": { "type": "number", "minimum": 0 },
+          "rpe": { "type": "number", "minimum": 1, "maximum": 10, "description": "Session-RPE CR-10." },
+          "providedTss": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "provenance", "incompatible"],
+            "properties": {
+              "value": { "type": "number" },
+              "provenance": { "type": "string", "minLength": 1 },
+              "incompatible": { "type": "boolean", "description": "true si la définition diffère du TSS du domaine (ex. relative effort) : pris en dernier recours, toujours signalé." }
+            }
+          }
+        }
+      }
+    },
+    "journal": {
+      "type": "array",
+      "description": "Jours de journal normalisés, au minimum date-7..date. Aucun jour à date = score neutre déclaré (marqueurs tous à 3, scoreProvenance neutral-default). Un jour incomplet n'est pas une entrée mesurée : compléter ou omettre.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "intent", "markers", "blessure", "maladie", "narrative"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "intent": { "enum": ["training", "competition", "rest"] },
+          "markers": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sommeil", "recuperation", "lassitude", "humeur", "stress", "faim", "soif"],
+            "description": "Entiers 1-5. Directs (5 = meilleur) : sommeil, recuperation, lassitude (motivation), humeur, stress (5 = détendu). faim/soif : écart à la normale personnelle, dans les deux sens.",
+            "properties": {
+              "sommeil": { "$ref": "#/$defs/marker" },
+              "recuperation": { "$ref": "#/$defs/marker" },
+              "lassitude": { "$ref": "#/$defs/marker" },
+              "humeur": { "$ref": "#/$defs/marker" },
+              "stress": { "$ref": "#/$defs/marker" },
+              "faim": { "$ref": "#/$defs/marker" },
+              "soif": { "$ref": "#/$defs/marker" }
+            }
+          },
+          "blessure": { "type": "boolean", "description": "Veto rouge absolu si true." },
+          "maladie": { "type": "boolean", "description": "Veto rouge absolu si true." },
+          "hrv": { "type": "number" },
+          "poulsRepos": { "type": "number" },
+          "poids": { "type": "number", "description": "Tendance seulement, jamais un verdict." },
+          "narrative": { "type": "string" }
+        }
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "description": "Peut être vide. Un objectif camp couvrant date = bloc de charge assumé.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "sport", "startDate", "endDate", "kind"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "sport": { "$ref": "#/$defs/sport" },
+          "startDate": { "$ref": "#/$defs/date" },
+          "endDate": { "$ref": "#/$defs/date" },
+          "kind": { "enum": ["race", "camp"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "format": "date" },
+    "marker": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "sport": { "enum": ["Ride", "Run", "Trail", "Hike", "Swim", "Strength", "Stretch", "Meditation", "Yoga", "Surf", "SUP", "Other"] }
+  }
+}
