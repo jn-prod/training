@@ -1,8 +1,7 @@
 # Contrat de données — training, compétence seule
 
 *Modèle mémoire externe, décisions du 2026-12-30 (issue #156). Ce contrat est
-normatif : il déclare ce que le domaine consomme et produit. L'état transitoire
-du code est déclaré en fin de document.*
+normatif : il déclare ce que le domaine consomme et produit.*
 
 L'utilisateur déclare ses sources à son LLM (local, GitHub, API, MCP, serveur…).
 Le **LLM hôte** établit les connexions, lit la mémoire externe, traduit ce qu'il
@@ -36,9 +35,10 @@ Un seul objet JSON normalisé, présenté par l'hôte, conforme à
 
 Le domaine ne lit aucun fichier à chemin fixe, n'appelle aucune API, ne détient
 aucun token, n'héberge aucun état personnel. Le mapping pur d'un provider
-(ex. forme Strava → activité normalisée) est une aide de traduction côté hôte,
-pas un adaptateur du domaine : il n'y a pas de « new provider = add an adapter »
-côté domaine.
+(ex. forme Strava → activité normalisée, `src/host/strava-mapping.ts`) est une
+aide de traduction côté hôte, pas un adaptateur du domaine : il n'y a pas de
+« new provider = add an adapter » côté domaine. Le code qui consomme l'entrée
+est `src/app/lecture-du-jour.ts` sur le domaine pur `src/domain/`.
 
 ### Marqueurs du journal (relevés dans le code, `src/domain/types.ts`)
 
@@ -111,12 +111,3 @@ assumé, jour `rest` reframing vert sauf veto.
   schéma sous **MIT** ([`LICENSE`](LICENSE)).
 - **Version** : semver via changesets, comme d'habitude.
 
-## État transitoire (2026-12-30)
-
-Ce contrat déclare la cible ; la soustraction du mode produit n'est pas encore
-mergée. Tant qu'elle ne l'est pas, le code existant hors contrat — adaptateurs
-provider avec token, binaires lisant l'environnement, `core-template/`, accès
-disque à chemins fixes, cache d'activités, memory-guard, registre de
-consentement, packaging zip — est **hors surface du domaine** et ne doit pas
-être présenté comme la façon d'utiliser la compétence. La todo de soustraction
-fichier par fichier est dans l'issue #156 et la PR qui introduit ce contrat.
