@@ -1,7 +1,9 @@
-import { Activity, Sport, metric } from '../../domain/types.js'
+import { Activity, Sport, metric } from '../domain/types.js'
 
-// Shape of a Strava activity (only the fields we read). Same in the REST API and via MCP;
-// the official Strava MCP connector may expose only `start_date` (UTC) — both are accepted.
+// Host-side translation help: pure mapping from a Strava-shaped activity to the
+// normalized activity of the input contract (contrat.md). The host LLM connects
+// and presents the JSON; this file connects to nothing and holds no token.
+// The official Strava MCP connector may expose only `start_date` (UTC) — both are accepted.
 export interface StravaActivity {
   type?: string
   sport_type?: string
@@ -30,7 +32,7 @@ export function toSport(s?: string): Sport {
   return (s && SPORT_MAP[s]) || 'Other'
 }
 
-// One mapping, shared by every Strava adapter (MCP, REST, …). "Relative effort"
+// "Relative effort"
 // (suffer_score) is a different definition than our TSS, so we take it but flag it
 // incompatible — the domain prefers recomputing from raw HR/power when possible.
 export function mapStravaActivity(r: StravaActivity): Activity {

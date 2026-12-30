@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { mapStravaActivity } from './index.js'
+import { mapStravaActivity } from './strava-mapping.js'
 
 describe('mapStravaActivity — date field tolerance (official Strava MCP connector)', () => {
   it('falls back to start_date (UTC) when start_date_local is absent', () => {
