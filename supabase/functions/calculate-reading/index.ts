@@ -1,5 +1,4 @@
 import { calculateReading, assertTrainingInput, ENGINE_VERSION } from "../../../dist/index.js"
-import type { TrainingInput } from "../../../src/ports/use-cases.ts"
 import { createHandler } from "./handler.ts"
 
 const rawKeys = Deno.env.get("TRAINING_AGENT_KEYS_JSON")
@@ -17,8 +16,8 @@ try {
 }
 
 const handler = createHandler({
-  calculateReading: (input) => calculateReading(input as TrainingInput),
-  assertTrainingInput: (input) => assertTrainingInput(input as TrainingInput),
+  calculateReading: (input) => calculateReading(input as Parameters<typeof calculateReading>[0]),
+  assertTrainingInput: (input) => assertTrainingInput(input as Parameters<typeof assertTrainingInput>[0]),
   agentKeys,
 })
 
