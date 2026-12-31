@@ -48,7 +48,6 @@ const assertDate = (value: unknown, label: string) => {
 }
 
 const SPORTS = ['Ride', 'Run', 'Trail', 'Hike', 'Swim', 'Strength', 'Stretch', 'Meditation', 'Yoga', 'Surf', 'SUP', 'Other']
-const MARKERS = ['sommeil', 'recuperation', 'lassitude', 'humeur', 'stress', 'faim', 'soif'] as const
 
 // Runtime validation mirrors schemas/training-input.schema.json. The engine is
 // also called outside the HTTP adapter, so validation belongs at this boundary.
@@ -110,8 +109,8 @@ export function assertTrainingInput(input: TrainingInput): void {
     if (!['training', 'competition', 'rest'].includes(String(day.intent)))
       throw new Error(`${label}.intent is invalid`)
     if (!isRecord(day.markers)) throw new Error(`${label}.markers must be an object`)
-    assertKeys(day.markers, [...MARKERS], [...MARKERS], `${label}.markers`)
-    for (const key of MARKERS) {
+    assertKeys(day.markers, [...MARKER_KEYS], [...MARKER_KEYS], `${label}.markers`)
+    for (const key of MARKER_KEYS) {
       const value = day.markers[key]
       if (!Number.isInteger(value) || (value as number) < 1 || (value as number) > 5)
         throw new Error(`${label}.markers.${key} must be an integer 1-5`)
