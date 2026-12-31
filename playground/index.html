@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training engine playground</title>
+  </head>
+  <body>
+    <main>
+      <h1>Training engine</h1>
+      <p>Paste a normalized TrainingInput JSON document and execute the shared engine in this browser.</p>
+      <label for="input">Input JSON</label>
+      <textarea id="input" rows="24" spellcheck="false" placeholder="Paste training-input JSON"></textarea>
+      <button id="run" type="button">Calculate reading</button>
+      <p id="error" role="alert"></p>
+      <label for="output">Engine output</label>
+      <textarea id="output" rows="18" readonly spellcheck="false"></textarea>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
