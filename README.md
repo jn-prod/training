@@ -33,9 +33,6 @@ journal day triggers the declared neutral score, never presented as measured.
   neutral score, connection, consent, licences
 - **Input schema**: [`schemas/training-input.schema.json`](schemas/training-input.schema.json)
   (+ [example](schemas/training-input.example.json))
-- **Code**: pure domain in [`src/domain/`](src/domain/), entry
-  `lectureDuJour(input)` in [`src/app/lecture-du-jour.ts`](src/app/lecture-du-jour.ts),
-  host-side translation help in [`src/host/`](src/host/)
 
 
 ## License
