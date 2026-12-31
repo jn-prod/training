@@ -33,11 +33,16 @@ Un seul objet JSON normalisé, présenté par l'hôte, conforme à
 - `objectives` : `name`, `sport`, `startDate`, `endDate`, `kind` (`race|camp`) ;
   peut être vide. Un objectif `camp` couvrant `date` = bloc de charge assumé.
 
-Le domaine ne lit aucun fichier à chemin fixe, n'appelle aucune API, ne détient
-aucun token, n'héberge aucun état personnel. La traduction d'un provider (ex. forme Strava → activité normalisée) est
-faite par le LLM hôte avant de présenter le JSON : il n'y a pas de
-« new provider = add an adapter » côté domaine. Les constantes de calcul
-vivent dans le skill `daily-read`, ce contrat et `llms.txt`.
+Le moteur métier est le module TypeScript pur de `src/domain/`, orchestré par
+`src/app/lecture-du-jour.ts` et exposé via `src/index.ts`. Il ne lit aucun
+fichier, n'appelle aucune API, ne détient aucun token et ne stocke aucun état
+personnel. Le même module compilé est consommé par le navigateur et par les
+runtimes serveur/agent : il n'existe pas de seconde implémentation.
+
+La traduction d'un provider (ex. forme Strava → activité normalisée) est un
+adaptateur en amont du contrat. Le mapping Strava fourni dans `src/host/` est
+une aide pure, sans connexion ni token. Le LLM hôte collecte les données et
+appelle le moteur ; il ne recalcule jamais les métriques ni la décision.
 
 ### Marqueurs du journal
 
@@ -82,13 +87,15 @@ approbation de l'utilisateur. Le domaine ne stocke rien :
 }
 ```
 
-Règles de calcul (constantes d'époque application) :
-TSS par repli `providedTss` compatible > puissance > hrTSS > session-RPE, une
-valeur provider incompatible n'est prise qu'en dernier recours et reste
-signalée ; CTL/ATL en EWMA (constantes 42/7 jours), TSB lu sur la veille ;
-règle de croisement — veto blessure/maladie rouge, score < 45 rouge, < 60
-jamais vert, ≥ 80 et TSB ≥ 0 vert, ≥ 80 et TSB < −25 ambre sauf bloc de charge
-assumé, jour `rest` reframing vert sauf veto.
+Les règles exécutables et leurs constantes sont définies une seule fois dans
+`src/domain/` et couvertes par les tests Vitest. Le skill et les clients doivent
+appeler le moteur partagé ; ils ne doivent pas réimplémenter ces règles.
+
+Priorité de décision v1 : veto blessure/maladie rouge ; score < 45 rouge ;
+puis intention `rest` verte ; sinon score < 60 ambre, score ≥ 80 et TSB ≥ 0
+vert, score ≥ 80 et TSB < −25 ambre sauf bloc de charge assumé, sinon ambre.
+Cette priorité explicite que le repos peut rendre vert un score entre 45 et 59,
+mais jamais neutraliser un veto ou un score inférieur à 45.
 
 ## Connexion, consentement, état
 
@@ -101,8 +108,11 @@ assumé, jour `rest` reframing vert sauf veto.
 
 ## Distribution et licences
 
-- **Skill seul** : [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md).
-  Pas de zip, pas de parcours no-terminal créant un core.
+- **Skill** : [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md), qui orchestre
+  l'appel au moteur partagé et interprète son résultat.
+- **Moteur** : code TypeScript pur dans `src/domain/`, exposé par `src/index.ts`.
+  `pnpm build` produit le module ES consommable dans le navigateur ou côté serveur.
+  Le playground statique dans `playground/` appelle ce même module après build.
 - **Surface** : [`llms.txt`](llms.txt), source unique servie sur https://training.nicolasjouanno.com/llms.txt, procédure
   en ligne pour un client qui ne lit qu'une URL, comme les autres domaines.
 - **Licences** (pattern gluten) : contenu — skill, méthode, `llms.txt`, ce
