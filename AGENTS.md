@@ -25,30 +25,15 @@ needs a procedure, link to its file — don't copy it.
 
 | Path | Role | Rule |
 |------|------|------|
-| `src/domain/` | Pure rules: TSS fallback, EWMA CTL/ATL/TSB, subjective score, crossing rule | **READ-ONLY by default**, no I/O, no provider names |
-| `src/app/` | `lectureDuJour(input)`: normalized JSON in, dated read out | Pure composition of the domain |
-| `src/ports/use-cases.ts` | Contract types: `TrainingInput` (consumed), `DayReading` (produced) | Change deliberately, with `contrat.md` + schema |
-| `src/host/` | Pure translation help for the host (e.g. Strava-shaped activity → normalized activity) | No connection, no token; the host connects |
 | `skills/daily-read/` | The single skill | Distribution is the skill alone |
 | `schemas/` | Input JSON Schema + example | Versioned with the contract |
 
 There is no adapter layer: a new provider is a translation the host performs
 before presenting the JSON, not code added to the domain.
 
-### Why the domain is read-only
-
-`src/domain/` holds the calculations and **the crossing rule** (`reading.ts` —
-subjective gates objective). That judgment is the product. It is fully
-unit-tested and provider-agnostic. **Changing it is a deliberate, gated act**,
-not a casual edit:
-
-1. It requires **explicit founder authorization** (it's the IP).
-2. It is **TDD only**: write the failing test first, then the minimal change.
-3. It **stays pure**: no imports from `app/`/`host/`, no I/O, no provider names, no network.
-
 ### Calibration constants are founder-owned
 
-The score thresholds (45 / 60 / 80), the TSB bands, the per-athlete threshold and FTP, the
+The calculations and the crossing rule live in the skill, `contrat.md` and `llms.txt` — changing them is a deliberate, gated act requiring explicit founder authorization. The score thresholds (45 / 60 / 80), the TSB bands, the per-athlete threshold and FTP, the
 `faimNormal`/`soifNormal` baselines — these are **calibrated by the founder against real
 data**, not invented by an agent. The current values are the **official v1 defaults**
 (founder decision 2026-07-03), to be refined against real data during the beta.
@@ -64,7 +49,7 @@ data**, not invented by an agent. The current values are the **official v1 defau
   prescriptive nutrition.
 - **Privacy:** **no PII** in the repo (no real addresses, no ID numbers, no personal
   emails; no precise GPS spots in fixtures).
-- **Provenance first-class:** every `Metric` carries `{ value, provenance, incompatible }`.
+- **Provenance first-class:** every metric carries its provenance and incompatibility flag.
   Prefer recomputing load from raw; if you take an incompatible provider value, flag it.
   A neutral-default score is never presented as measured (see `contrat.md`).
 - **Consent:** access consent to the user's sources belongs to the external memory and
@@ -73,18 +58,6 @@ data**, not invented by an agent. The current values are the **official v1 defau
 - **Zero infra:** no server, no telemetry, no network calls, no token, no stored state.
 - **License:** code and schema MIT (`LICENSE`), content CC BY 4.0 (`LICENSE-DATA`). The moat is the method and the voice — not the code.
 - **Data contract:** external-memory model — see `contrat.md` (normalized JSON presented by the host LLM, skill-only distribution, `llms.txt` surface).
-
----
-
-## TDD discipline
-
-- Every domain change: **failing test first**, then minimal implementation, then green.
-- Tests use presented JSON inputs and pure fixtures, never a live network.
-  Fixtures contain **no PII**.
-- Run before every commit:
-  ```bash
-  pnpm typecheck && pnpm test
-  ```
 
 ---
 
