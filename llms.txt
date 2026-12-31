@@ -11,13 +11,13 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 3. Jour de journal absent ou incomplet : n'inventez pas de marqueurs. Score neutre déclaré (marqueurs tous à 3, provenance `neutral-default (no journal entry)`), dit plainement, jamais présenté comme mesuré.
 4. Exécutez le moteur partagé via `calculateReading(input)`. Le module
    compilé est servi en statique public :
-   https://training.nicolasjouanno.com/dist/index.js — importez-le dans le
-   runtime disponible (navigateur, Node, Deno). Si seul un navigateur
-   contrôlable est disponible, le playground
-   https://training.nicolasjouanno.com/playground/ exécute ce même module :
-   collez l'entrée normalisée, récupérez la sortie JSON. Le calcul reste
-   local, aucun serveur, aucun token, les marqueurs ne quittent pas la
-   machine de l'utilisateur.
+   https://training.nicolasjouanno.com/dist/index.js — import direct possible
+   depuis un navigateur ou Deno. Node.js ne prend pas en charge l'import HTTPS
+   natif comme un module local : récupérez le fichier puis importez-le
+   localement, ou utilisez le playground
+   https://training.nicolasjouanno.com/playground/. Collez l'entrée normalisée
+   et récupérez la sortie JSON. Le calcul s'exécute dans le navigateur ;
+   aucun backend applicatif ne reçoit les marqueurs.
 5. Ne recalculez jamais les métriques ni le feu à la main. Si aucun runtime
    n'est accessible, signalez que le calcul déterministe n'a pas pu être exécuté.
    Expliquez la sortie du moteur, ses provenances et les éventuelles données
@@ -34,7 +34,7 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 
 ## Méthode
 
-- [Moteur compilé](https://training.nicolasjouanno.com/dist/index.js) : module ES statique public, point d'entrée `calculateReading`, exécutable dans le navigateur ou tout runtime JS
+- [Moteur compilé](https://training.nicolasjouanno.com/dist/index.js) : module ES statique public, point d'entrée `calculateReading`, import direct navigateur/Deno ; Node nécessite un téléchargement local
 - [Playground navigateur](https://training.nicolasjouanno.com/playground/) : interface statique exécutant ce même module, calcul local
 - [Sources du moteur](https://github.com/jn-prod/training/tree/master/src) : calculs métier TypeScript et tests
 - [Dépôt](https://github.com/jn-prod/training) : sources, historique, issues
