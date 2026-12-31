@@ -9,10 +9,15 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 1. Lisez, dans la mémoire externe déclarée par l'utilisateur, son profil (FC max, normales faim/soif, seuil/FTP si connus), ses activités (~200 jours si disponibles), son journal (7 derniers jours et aujourd'hui) et ses objectifs. Ne connectez rien au nom du domaine, ne demandez aucun token : la connexion et le consentement d'accès relèvent de vous et de l'utilisateur.
 2. Traduisez en JSON normalisé conforme au schéma (section Outils) : activités en `date/sport/movingTimeSec` (+ `avgHr`, `power`, `np`, `rpe`, `providedTss` avec provenance ; une valeur provider de définition différente, ex. relative effort, est marquée `incompatible: true`). Journal : `intent`, 7 marqueurs entiers 1–5 (`sommeil`, `recuperation`, `lassitude`, `humeur`, `stress` directs, 5 = meilleur ; `faim`, `soif` en écart à la normale personnelle), `blessure`, `maladie`, `narrative`.
 3. Jour de journal absent ou incomplet : n'inventez pas de marqueurs. Score neutre déclaré (marqueurs tous à 3, provenance `neutral-default (no journal entry)`), dit plainement, jamais présenté comme mesuré.
-4. Exécutez le moteur partagé via `calculateReading(input)` (point d'entrée
-   `src/index.ts`). Utilisez le module compilé `dist/index.js` dans le runtime
-   disponible. Si seul un navigateur contrôlable est disponible, le playground
-   `playground/` exécute ce même module après `pnpm build`.
+4. Exécutez le moteur partagé via `calculateReading(input)`. Le module
+   compilé est servi en statique public :
+   https://training.nicolasjouanno.com/dist/index.js — import direct possible
+   depuis un navigateur ou Deno. Node.js ne prend pas en charge l'import HTTPS
+   natif comme un module local : récupérez le fichier puis importez-le
+   localement, ou utilisez le playground
+   https://training.nicolasjouanno.com/playground/. Collez l'entrée normalisée
+   et récupérez la sortie JSON. Le calcul s'exécute dans le navigateur ;
+   aucun backend applicatif ne reçoit les marqueurs.
 5. Ne recalculez jamais les métriques ni le feu à la main. Si aucun runtime
    n'est accessible, signalez que le calcul déterministe n'a pas pu être exécuté.
    Expliquez la sortie du moteur, ses provenances et les éventuelles données
@@ -24,12 +29,14 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 - [Skill daily-read](https://raw.githubusercontent.com/jn-prod/training/master/skills/daily-read/SKILL.md) : la procédure complète au format Agent Skills (SKILL.md), distribution unique — pas de zip
 - [Contrat de données](https://raw.githubusercontent.com/jn-prod/training/master/contrat.md) : consommé/produit, marqueurs, score neutre, connexion, consentement, licences
 - [Schéma d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json) : JSON Schema du JSON normalisé présenté par l'hôte
+- [Dataset de test et démo](https://raw.githubusercontent.com/jn-prod/training/master/examples/dataset.json) : cas fictifs déclarés (vert, ambre, rouge, veto, journal absent, charge élevée, repos), sorties attendues calculées par le moteur
 - [Exemple d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.example.json) : un JSON conforme au schéma
 
 ## Méthode
 
-- [Moteur partagé](https://github.com/jn-prod/training/tree/master/src) : calculs métier TypeScript, tests et point d'entrée `calculateReading`
-- [Playground navigateur](https://github.com/jn-prod/training/tree/master/playground) : interface statique exécutant le module compilé partagé
+- [Moteur compilé](https://training.nicolasjouanno.com/dist/index.js) : module ES statique public, point d'entrée `calculateReading`, import direct navigateur/Deno ; Node nécessite un téléchargement local
+- [Playground navigateur](https://training.nicolasjouanno.com/playground/) : interface statique exécutant ce même module, calcul local
+- [Sources du moteur](https://github.com/jn-prod/training/tree/master/src) : calculs métier TypeScript et tests
 - [Dépôt](https://github.com/jn-prod/training) : sources, historique, issues
 
 ## Licences

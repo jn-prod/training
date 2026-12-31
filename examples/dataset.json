@@ -1,0 +1,1983 @@
+{
+  "description": "Dataset de test et de démonstration du domaine training. Données entièrement fictives, aucun état personnel réel. Sorties attendues calculées par le moteur, pas à la main.",
+  "engineVersion": "2.0.0-beta.2",
+  "licence": "CC BY 4.0",
+  "cases": [
+    {
+      "name": "ambre",
+      "label": "Jour ambre — charge productive, disponibilité bonne",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 7200,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "training",
+            "markers": {
+              "sommeil": 4,
+              "recuperation": 4,
+              "lassitude": 4,
+              "humeur": 4,
+              "stress": 4,
+              "faim": 3,
+              "soif": 3
+            },
+            "blessure": false,
+            "maladie": false,
+            "narrative": "Données fictives de démonstration."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 121.68,
+          "2026-06-26": 121.68,
+          "2026-06-24": 121.68,
+          "2026-06-22": 121.68,
+          "2026-06-20": 121.68,
+          "2026-06-18": 121.68,
+          "2026-06-16": 121.68,
+          "2026-06-14": 121.68,
+          "2026-06-12": 121.68,
+          "2026-06-10": 121.68
+        },
+        "ctl": 23.546917341690307,
+        "atl": 62.51781053843692,
+        "light": "amber",
+        "tsb": -38.970893196746616,
+        "tsbProvenance": "computed:JN-power",
+        "score": 86,
+        "scoreContributions": {
+          "sommeil": 0.8,
+          "recuperation": 0.8,
+          "lassitude": 0.8,
+          "humeur": 0.8,
+          "stress": 0.8,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "journal",
+        "reason": "TSB -39 (overreaching), score 86",
+        "vigilance": "self-assess against your plan",
+        "recentNarrative": [
+          "2026-06-29: Données fictives de démonstration."
+        ]
+      }
+    },
+    {
+      "name": "charge-elevee",
+      "label": "Charge élevée — TSB très négatif, fatigue assumée",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 10800,
+            "avgHr": 135,
+            "power": 220,
+            "np": 235
+          },
+          {
+            "date": "2026-06-27",
+            "sport": "Ride",
+            "movingTimeSec": 10800,
+            "avgHr": 135,
+            "power": 220,
+            "np": 235
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 10800,
+            "avgHr": 135,
+            "power": 220,
+            "np": 235
+          },
+          {
+            "date": "2026-06-25",
+            "sport": "Ride",
+            "movingTimeSec": 10800,
+            "avgHr": 135,
+            "power": 220,
+            "np": 235
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 10800,
+            "avgHr": 135,
+            "power": 220,
+            "np": 235
+          },
+          {
+            "date": "2026-06-23",
+            "sport": "Ride",
+            "movingTimeSec": 10800,
+            "avgHr": 135,
+            "power": 220,
+            "np": 235
+          },
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-08",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-06",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-04",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-02",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-31",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-29",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-27",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-25",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-23",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-21",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "training",
+            "markers": {
+              "sommeil": 4,
+              "recuperation": 4,
+              "lassitude": 4,
+              "humeur": 4,
+              "stress": 4,
+              "faim": 3,
+              "soif": 3
+            },
+            "blessure": false,
+            "maladie": false,
+            "narrative": "Données fictives de démonstration."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 314.08,
+          "2026-06-27": 265.08,
+          "2026-06-26": 314.08,
+          "2026-06-25": 265.08,
+          "2026-06-24": 314.08,
+          "2026-06-23": 265.08,
+          "2026-06-22": 49,
+          "2026-06-20": 49,
+          "2026-06-18": 49,
+          "2026-06-16": 49,
+          "2026-06-14": 49,
+          "2026-06-12": 49,
+          "2026-06-10": 49,
+          "2026-06-08": 49,
+          "2026-06-06": 49,
+          "2026-06-04": 49,
+          "2026-06-02": 49,
+          "2026-05-31": 49,
+          "2026-05-29": 49,
+          "2026-05-27": 49,
+          "2026-05-25": 49,
+          "2026-05-23": 49,
+          "2026-05-21": 49
+        },
+        "ctl": 51.02303826527698,
+        "atl": 186.28658772906462,
+        "light": "amber",
+        "tsb": -135.26354946378763,
+        "tsbProvenance": "computed:JN-power",
+        "score": 86,
+        "scoreContributions": {
+          "sommeil": 0.8,
+          "recuperation": 0.8,
+          "lassitude": 0.8,
+          "humeur": 0.8,
+          "stress": 0.8,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "journal",
+        "reason": "TSB -135 (overreaching), score 86",
+        "vigilance": "self-assess against your plan",
+        "recentNarrative": [
+          "2026-06-29: Données fictives de démonstration."
+        ]
+      }
+    },
+    {
+      "name": "journal-absent",
+      "label": "Journal absent — score neutre déclaré, jamais mesuré",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-08",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-06",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-04",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-02",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-31",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-29",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-27",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-25",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-23",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-21",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          }
+        ],
+        "journal": [],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 49,
+          "2026-06-26": 49,
+          "2026-06-24": 49,
+          "2026-06-22": 49,
+          "2026-06-20": 49,
+          "2026-06-18": 49,
+          "2026-06-16": 49,
+          "2026-06-14": 49,
+          "2026-06-12": 49,
+          "2026-06-10": 49,
+          "2026-06-08": 49,
+          "2026-06-06": 49,
+          "2026-06-04": 49,
+          "2026-06-02": 49,
+          "2026-05-31": 49,
+          "2026-05-29": 49,
+          "2026-05-27": 49,
+          "2026-05-25": 49,
+          "2026-05-23": 49,
+          "2026-05-21": 49
+        },
+        "ctl": 15.338256024884819,
+        "atl": 26.32921928564393,
+        "light": "amber",
+        "tsb": -10.990963260759111,
+        "tsbProvenance": "computed:JN-power",
+        "score": 71,
+        "scoreContributions": {
+          "sommeil": 0.6,
+          "recuperation": 0.6,
+          "lassitude": 0.6,
+          "humeur": 0.6,
+          "stress": 0.6,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "neutral-default (no journal entry)",
+        "reason": "TSB -11 (productive-load), score 71",
+        "vigilance": "self-assess against your plan",
+        "recentNarrative": []
+      }
+    },
+    {
+      "name": "repos",
+      "label": "Jour de repos — intention rest, feu vert hors veto",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-08",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-06",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-04",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-02",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-31",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-29",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-27",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-25",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-23",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-21",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "rest",
+            "markers": {
+              "sommeil": 4,
+              "recuperation": 4,
+              "lassitude": 4,
+              "humeur": 4,
+              "stress": 4,
+              "faim": 3,
+              "soif": 3
+            },
+            "blessure": false,
+            "maladie": false,
+            "narrative": "Jour de repos fictif."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 49,
+          "2026-06-26": 49,
+          "2026-06-24": 49,
+          "2026-06-22": 49,
+          "2026-06-20": 49,
+          "2026-06-18": 49,
+          "2026-06-16": 49,
+          "2026-06-14": 49,
+          "2026-06-12": 49,
+          "2026-06-10": 49,
+          "2026-06-08": 49,
+          "2026-06-06": 49,
+          "2026-06-04": 49,
+          "2026-06-02": 49,
+          "2026-05-31": 49,
+          "2026-05-29": 49,
+          "2026-05-27": 49,
+          "2026-05-25": 49,
+          "2026-05-23": 49,
+          "2026-05-21": 49
+        },
+        "ctl": 15.338256024884819,
+        "atl": 26.32921928564393,
+        "light": "green",
+        "tsb": -10.990963260759111,
+        "tsbProvenance": "computed:JN-power",
+        "score": 86,
+        "scoreContributions": {
+          "sommeil": 0.8,
+          "recuperation": 0.8,
+          "lassitude": 0.8,
+          "humeur": 0.8,
+          "stress": 0.8,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "journal",
+        "reason": "TSB -11 (productive-load), score 86",
+        "vigilance": "self-assess against your plan",
+        "recentNarrative": [
+          "2026-06-29: Jour de repos fictif."
+        ]
+      }
+    },
+    {
+      "name": "rouge-score",
+      "label": "Jour rouge — score de disponibilité bas",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-08",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-06",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-04",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-02",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-31",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-29",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-27",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-25",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-23",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-21",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "training",
+            "markers": {
+              "sommeil": 1,
+              "recuperation": 1,
+              "lassitude": 1,
+              "humeur": 2,
+              "stress": 1,
+              "faim": 5,
+              "soif": 5
+            },
+            "blessure": false,
+            "maladie": false,
+            "narrative": "Données fictives de démonstration."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 49,
+          "2026-06-26": 49,
+          "2026-06-24": 49,
+          "2026-06-22": 49,
+          "2026-06-20": 49,
+          "2026-06-18": 49,
+          "2026-06-16": 49,
+          "2026-06-14": 49,
+          "2026-06-12": 49,
+          "2026-06-10": 49,
+          "2026-06-08": 49,
+          "2026-06-06": 49,
+          "2026-06-04": 49,
+          "2026-06-02": 49,
+          "2026-05-31": 49,
+          "2026-05-29": 49,
+          "2026-05-27": 49,
+          "2026-05-25": 49,
+          "2026-05-23": 49,
+          "2026-05-21": 49
+        },
+        "ctl": 15.338256024884819,
+        "atl": 26.32921928564393,
+        "light": "red",
+        "tsb": -10.990963260759111,
+        "tsbProvenance": "computed:JN-power",
+        "score": 31,
+        "scoreContributions": {
+          "sommeil": 0.2,
+          "recuperation": 0.2,
+          "lassitude": 0.2,
+          "humeur": 0.4,
+          "stress": 0.2,
+          "faim": 0.5,
+          "soif": 0.5
+        },
+        "scoreProvenance": "journal",
+        "reason": "dominant driver(s): sommeil, recuperation, lassitude, stress, humeur, faim, soif",
+        "vigilance": "self-assess against your plan",
+        "recentNarrative": [
+          "2026-06-29: Données fictives de démonstration."
+        ]
+      }
+    },
+    {
+      "name": "vert",
+      "label": "Jour vert — forme fraîche, disponibilité maximale",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-17",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-15",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-13",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-11",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-09",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-07",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-05",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-03",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-06-01",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-30",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-28",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-26",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-24",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-22",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-20",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-18",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-16",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-14",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-12",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-10",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-08",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-06",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-04",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-05-02",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-04-30",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-04-28",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-04-26",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-04-24",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-04-22",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          },
+          {
+            "date": "2026-04-20",
+            "sport": "Ride",
+            "movingTimeSec": 5400,
+            "avgHr": 135,
+            "power": 180,
+            "np": 195
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "training",
+            "markers": {
+              "sommeil": 5,
+              "recuperation": 5,
+              "lassitude": 5,
+              "humeur": 5,
+              "stress": 5,
+              "faim": 3,
+              "soif": 3
+            },
+            "blessure": false,
+            "maladie": false,
+            "narrative": "Données fictives de démonstration."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-17": 91.25999999999999,
+          "2026-06-15": 91.25999999999999,
+          "2026-06-13": 91.25999999999999,
+          "2026-06-11": 91.25999999999999,
+          "2026-06-09": 91.25999999999999,
+          "2026-06-07": 91.25999999999999,
+          "2026-06-05": 91.25999999999999,
+          "2026-06-03": 91.25999999999999,
+          "2026-06-01": 91.25999999999999,
+          "2026-05-30": 91.25999999999999,
+          "2026-05-28": 91.25999999999999,
+          "2026-05-26": 91.25999999999999,
+          "2026-05-24": 91.25999999999999,
+          "2026-05-22": 91.25999999999999,
+          "2026-05-20": 91.25999999999999,
+          "2026-05-18": 91.25999999999999,
+          "2026-05-16": 91.25999999999999,
+          "2026-05-14": 91.25999999999999,
+          "2026-05-12": 91.25999999999999,
+          "2026-05-10": 91.25999999999999,
+          "2026-05-08": 91.25999999999999,
+          "2026-05-06": 91.25999999999999,
+          "2026-05-04": 91.25999999999999,
+          "2026-05-02": 91.25999999999999,
+          "2026-04-30": 91.25999999999999,
+          "2026-04-28": 91.25999999999999,
+          "2026-04-26": 91.25999999999999,
+          "2026-04-24": 91.25999999999999,
+          "2026-04-22": 91.25999999999999,
+          "2026-04-20": 91.25999999999999
+        },
+        "ctl": 27.082190581145838,
+        "atl": 8.951164707562667,
+        "light": "green",
+        "tsb": 18.13102587358317,
+        "tsbProvenance": "computed:JN-power",
+        "score": 100,
+        "scoreContributions": {
+          "sommeil": 1,
+          "recuperation": 1,
+          "lassitude": 1,
+          "humeur": 1,
+          "stress": 1,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "journal",
+        "reason": "TSB 18 (fresh), score 100",
+        "vigilance": "self-assess against your plan",
+        "recentNarrative": [
+          "2026-06-29: Données fictives de démonstration."
+        ]
+      }
+    },
+    {
+      "name": "veto-blessure",
+      "label": "Veto blessure — rouge quel que soit le reste",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-08",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-06",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-04",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-02",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-31",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-29",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-27",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-25",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-23",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-21",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "training",
+            "markers": {
+              "sommeil": 5,
+              "recuperation": 5,
+              "lassitude": 5,
+              "humeur": 5,
+              "stress": 5,
+              "faim": 3,
+              "soif": 3
+            },
+            "blessure": true,
+            "maladie": false,
+            "narrative": "Douleur fictive au genou."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 49,
+          "2026-06-26": 49,
+          "2026-06-24": 49,
+          "2026-06-22": 49,
+          "2026-06-20": 49,
+          "2026-06-18": 49,
+          "2026-06-16": 49,
+          "2026-06-14": 49,
+          "2026-06-12": 49,
+          "2026-06-10": 49,
+          "2026-06-08": 49,
+          "2026-06-06": 49,
+          "2026-06-04": 49,
+          "2026-06-02": 49,
+          "2026-05-31": 49,
+          "2026-05-29": 49,
+          "2026-05-27": 49,
+          "2026-05-25": 49,
+          "2026-05-23": 49,
+          "2026-05-21": 49
+        },
+        "ctl": 15.338256024884819,
+        "atl": 26.32921928564393,
+        "light": "red",
+        "tsb": -10.990963260759111,
+        "tsbProvenance": "computed:JN-power",
+        "score": 100,
+        "scoreContributions": {
+          "sommeil": 1,
+          "recuperation": 1,
+          "lassitude": 1,
+          "humeur": 1,
+          "stress": 1,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "journal",
+        "reason": "injury/illness veto",
+        "vigilance": "recover and seek care",
+        "recentNarrative": [
+          "2026-06-29: Douleur fictive au genou."
+        ]
+      }
+    },
+    {
+      "name": "veto-maladie",
+      "label": "Veto maladie — rouge quel que soit le reste",
+      "input": {
+        "format": "1.0",
+        "date": "2026-06-29",
+        "profile": {
+          "maxHr": 190,
+          "thresholdHr": 165,
+          "ftp": 250,
+          "faimNormal": 3,
+          "soifNormal": 3
+        },
+        "activities": [
+          {
+            "date": "2026-06-28",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-26",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-24",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-22",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-20",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-18",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-16",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-14",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-12",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-10",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-08",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-06",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-04",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-06-02",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-31",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-29",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-27",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-25",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-23",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          },
+          {
+            "date": "2026-05-21",
+            "sport": "Ride",
+            "movingTimeSec": 3600,
+            "avgHr": 135,
+            "power": 160,
+            "np": 175
+          }
+        ],
+        "journal": [
+          {
+            "date": "2026-06-29",
+            "intent": "training",
+            "markers": {
+              "sommeil": 4,
+              "recuperation": 4,
+              "lassitude": 4,
+              "humeur": 4,
+              "stress": 4,
+              "faim": 3,
+              "soif": 3
+            },
+            "blessure": false,
+            "maladie": true,
+            "narrative": "Rhume fictif."
+          }
+        ],
+        "objectives": []
+      },
+      "expected": {
+        "engineVersion": "2.0.0-beta.2",
+        "date": "2026-06-29",
+        "dailyTss": {
+          "2026-06-28": 49,
+          "2026-06-26": 49,
+          "2026-06-24": 49,
+          "2026-06-22": 49,
+          "2026-06-20": 49,
+          "2026-06-18": 49,
+          "2026-06-16": 49,
+          "2026-06-14": 49,
+          "2026-06-12": 49,
+          "2026-06-10": 49,
+          "2026-06-08": 49,
+          "2026-06-06": 49,
+          "2026-06-04": 49,
+          "2026-06-02": 49,
+          "2026-05-31": 49,
+          "2026-05-29": 49,
+          "2026-05-27": 49,
+          "2026-05-25": 49,
+          "2026-05-23": 49,
+          "2026-05-21": 49
+        },
+        "ctl": 15.338256024884819,
+        "atl": 26.32921928564393,
+        "light": "red",
+        "tsb": -10.990963260759111,
+        "tsbProvenance": "computed:JN-power",
+        "score": 86,
+        "scoreContributions": {
+          "sommeil": 0.8,
+          "recuperation": 0.8,
+          "lassitude": 0.8,
+          "humeur": 0.8,
+          "stress": 0.8,
+          "faim": 1,
+          "soif": 1
+        },
+        "scoreProvenance": "journal",
+        "reason": "injury/illness veto",
+        "vigilance": "recover and seek care",
+        "recentNarrative": [
+          "2026-06-29: Rhume fictif."
+        ]
+      }
+    }
+  ]
+}

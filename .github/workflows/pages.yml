@@ -1,0 +1,56 @@
+name: Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - llms.txt
+      - CNAME
+      - src/**
+      - playground/**
+      - examples/**
+      - package.json
+      - pnpm-lock.yaml
+      - tsconfig*.json
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm build
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p _site/dist _site/playground _site/examples
+          cp llms.txt CNAME _site/
+          cp -R dist/. _site/dist/
+          cp -R playground/. _site/playground/
+          cp -R examples/. _site/examples/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
