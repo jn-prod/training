@@ -12,7 +12,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "supabase:serve": "pnpm build && supabase functions serve calculate-reading --no-verify-jwt",
+    "supabase:deploy": "pnpm build && supabase functions deploy calculate-reading"
   },
   "engines": {
     "node": ">=20",
