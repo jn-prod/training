@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "supabase:serve": "pnpm build && supabase functions serve calculate-reading --no-verify-jwt",
+    "supabase:serve": "pnpm build && supabase functions serve calculate-reading --no-verify-jwt --env-file .env.local",
     "supabase:deploy": "pnpm build && supabase functions deploy calculate-reading"
   },
   "engines": {
