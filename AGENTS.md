@@ -15,7 +15,6 @@ domain connects to nothing, holds no token, hosts no personal state.
 - Input schema + example → [`schemas/training-input.schema.json`](schemas/training-input.schema.json), [`schemas/training-input.example.json`](schemas/training-input.example.json)
 - The single skill → [`skills/training/SKILL.md`](skills/training/SKILL.md)
 - Online surface → [`llms.txt`](llms.txt) (published copy `docs/llms.txt`)
-- Author → [`author.md`](author.md)
 
 This manifest states *rules*; the files above hold *procedures and formats*. When a rule
 needs a procedure, link to its file — don't copy it.
