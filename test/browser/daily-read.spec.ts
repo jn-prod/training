@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 // Test d'intégration navigateur : le moteur daily-read exécuté dans un vrai
 // navigateur, via le playground servi en statique. Déterministe, gate de CI.
 // Le volet « agent frais » est probabiliste : évaluation périodique, pas un gate.
-const dataset = JSON.parse(readFileSync(new URL('../examples/dataset.json', import.meta.url), 'utf8'))
+const dataset = JSON.parse(readFileSync(new URL('../../examples/dataset.json', import.meta.url), 'utf8'))
 
 for (const c of dataset.cases) {
   test(`daily-read navigateur — ${c.name}`, async ({ page }) => {
