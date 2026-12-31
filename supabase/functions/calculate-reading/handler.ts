@@ -5,6 +5,7 @@ type Dependencies = {
 }
 
 const MAX_BODY_BYTES = 64 * 1024
+const MIN_SECRET_BYTES = 32
 
 const response = (body: unknown, status: number) =>
   new Response(JSON.stringify(body), {
@@ -31,6 +32,7 @@ const authenticate = async (request: Request, agentKeys: Record<string, string>)
   if (!match) return false
 
   const [, agentId, secret] = match
+  if (new TextEncoder().encode(secret).byteLength < MIN_SECRET_BYTES) return false
   if (!Object.hasOwn(agentKeys, agentId)) return false
   const expected = agentKeys[agentId]
   if (typeof expected !== "string" || !/^[a-f0-9]{64}$/i.test(expected)) return false
