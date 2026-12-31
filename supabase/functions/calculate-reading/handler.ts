@@ -31,8 +31,9 @@ const authenticate = async (request: Request, agentKeys: Record<string, string>)
   if (!match) return false
 
   const [, agentId, secret] = match
+  if (!Object.hasOwn(agentKeys, agentId)) return false
   const expected = agentKeys[agentId]
-  if (!expected || !/^[a-f0-9]{64}$/i.test(expected)) return false
+  if (typeof expected !== "string" || !/^[a-f0-9]{64}$/i.test(expected)) return false
   return equal(await digest(secret), expected.toLowerCase())
 }
 
