@@ -9,13 +9,15 @@ Build the engine before serving the function:
 ```sh
 pnpm build
 supabase start
-supabase functions serve calculate-reading --no-verify-jwt
+supabase functions serve calculate-reading --no-verify-jwt --env-file .env.local
 ```
 
-Set `TRAINING_AGENT_KEYS_JSON` in the local Supabase function environment. It maps agent IDs to SHA-256 hashes of their bearer secrets:
+Create a local `.env.local` file (ignored by Git) containing
+`TRAINING_AGENT_KEYS_JSON`. It maps agent IDs to SHA-256 hashes of their
+bearer secrets:
 
-```json
-{ "agent-dev": "<64-character-lowercase-sha256-hex>" }
+```dotenv
+TRAINING_AGENT_KEYS_JSON='{"agent-dev":"<64-character-lowercase-sha256-hex>"}'
 ```
 
 Generate a hash locally with:
@@ -24,7 +26,8 @@ Generate a hash locally with:
 printf '%s' "$TRAINING_AGENT_SECRET" | sha256sum
 ```
 
-Use the raw secret only in the agent's secret store. The request header is
+Use a randomly generated secret with at least 32 bytes of entropy. Store the
+raw secret only in the agent's secret store. The request header is
 `Authorization: Bearer agent-dev.<raw-secret>`.
 
 ## Deploy
