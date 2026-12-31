@@ -30,7 +30,12 @@ describe('lectureDuJour', () => {
   it('produces a coherent DayReading from the normalized JSON input', () => {
     const r = lectureDuJour(input)
     expect(r.date).toBe(TODAY)
+    expect(r.engineVersion).toBe('2.0.0-beta.2')
+    expect(typeof r.ctl).toBe('number')
+    expect(typeof r.atl).toBe('number')
     expect(typeof r.tsb).toBe('number')
+    expect(r.dailyTss[TODAY]).toBeGreaterThan(0)
+    expect(r.scoreContributions.sommeil).toBeDefined()
     // poor sleep/recovery pulls readiness down but not to a veto → amber, not green
     expect(r.score).toBeGreaterThan(0)
     expect(r.score).toBeLessThan(80)
