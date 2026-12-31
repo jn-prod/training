@@ -37,9 +37,6 @@ journal day triggers the declared neutral score, never presented as measured.
   `lectureDuJour(input)` in [`src/app/lecture-du-jour.ts`](src/app/lecture-du-jour.ts),
   host-side translation help in [`src/host/`](src/host/)
 
-## Author
-
-Built by Nicolas Jouanno — see **[`author.md`](author.md)**.
 
 ## License
 
