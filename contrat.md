@@ -75,11 +75,16 @@ approbation de l'utilisateur. Le domaine ne stocke rien :
 
 ```json
 {
+  "engineVersion": "2.0.0-beta.2",
   "date": "2026-06-29",
+  "dailyTss": { "2026-06-29": 42 },
+  "ctl": 0,
+  "atl": 0,
   "light": "green | amber | red",
   "tsb": 0,
   "tsbProvenance": "provenances des TSS utilisés, incompatibles signalées",
   "score": 0,
+  "scoreContributions": { "sommeil": 0.8, "faim": 1 },
   "scoreProvenance": "journal | neutral-default (no journal entry)",
   "reason": "driver(s) dominant(s) ou TSB + score",
   "vigilance": "point de vigilance",
