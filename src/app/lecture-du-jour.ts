@@ -5,6 +5,8 @@ import { computeSubjectiveScore } from '../domain/subjective.js'
 import { readOfTheDaySkeleton } from '../domain/reading.js'
 import { JournalDay, Markers } from '../domain/types.js'
 
+export const ENGINE_VERSION = '2.0.0-beta.2'
+
 const dayMs = 86400000
 const RECENT_DAYS = 7
 const MARKER_KEYS = ['sommeil', 'recuperation', 'lassitude', 'humeur', 'stress', 'faim', 'soif'] as const
@@ -50,11 +52,11 @@ export function lectureDuJour(input: TrainingInput): DayReading {
     if (m.incompatible && m.provenance !== 'none') tookIncompatible = true
   }
 
-  const { tsb } = computePMC(dailyTss, date)
+  const { ctl, atl, tsb } = computePMC(dailyTss, date)
 
   const today: JournalDay | undefined = journal.find((d) => d.date === date)
   const markers = today?.markers ?? neutralMarkers
-  const { score, lowestDrivers } = computeSubjectiveScore(markers, profile)
+  const { score, lowestDrivers, contributions } = computeSubjectiveScore(markers, profile)
   // Provenance-first-class: a defaulted score must never pass for a measured one.
   const scoreProvenance = today ? 'journal' : 'neutral-default (no journal entry)'
 
@@ -83,11 +85,16 @@ export function lectureDuJour(input: TrainingInput): DayReading {
     : [...provenances].join(', ') || 'none'
 
   return {
+    engineVersion: ENGINE_VERSION,
     date,
+    dailyTss,
+    ctl,
+    atl,
     light: skeleton.light,
     tsb,
     tsbProvenance,
     score,
+    scoreContributions: contributions,
     scoreProvenance,
     reason: skeleton.reason,
     vigilance: skeleton.vigilance,
