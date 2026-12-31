@@ -7,23 +7,35 @@ never a prescription. You decide; it helps you read yourself more clearly.
 
 ## How it works
 
-Training is a competence only, on the external-memory model:
+Training uses an external-memory model and a **shared deterministic engine**:
 
 - You declare your sources (activity history, journal, objectives, profile) to
-  **your LLM** — local files, GitHub, an API, an MCP server, wherever they live.
-- The **host LLM** connects, reads your external memory, translates it into one
-  normalized JSON and presents it to the domain.
-- The domain returns a dated read, **proposed** to your external memory and
-  written by the host on your approval. It stores nothing, holds no token,
-  connects to nothing.
+  your LLM. The host collects the data and normalizes it to the input contract.
+- The host calls the public `calculateReading(input)` entry point from
+  `src/index.ts`. It does not recalculate TSS, PMC, readiness or the decision.
+- The same compiled ES module is used in the browser and in server/agent
+  runtimes. The browser playground in `playground/` is a thin client of that
+  module, not a second implementation.
+- The host explains the returned reading and proposes it for external-memory
+  write. Nothing is stored by the engine; writing requires user approval.
 
-The numbers and the light are deterministic: TSS by fallback (provided
-compatible > power > hrTSS > session-RPE, incompatible provider values flagged),
-CTL/ATL as exponential averages (42/7 days), TSB read on the previous day, a
-readiness score from the 7 markers (`faim`/`soif` read as deviation from your
-personal normal), and the crossing rule — injury/illness always red, low
-readiness never green, fresh legs never override a body saying no. A missing
-journal day triggers the declared neutral score, never presented as measured.
+The engine is pure TypeScript: no network, credentials, personal state or
+provider-specific dependencies. Its results are reproducible for identical
+inputs and engine versions. This is algorithmic reproducibility, not a medical
+validation of the indicators.
+
+## Development
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+After `pnpm build`, serve the repository root with a static HTTP server and
+open `/playground/` to execute the shared engine in a browser. The playground
+accepts the normalized JSON input and returns the engine's JSON output.
 
 ## Surfaces
 
