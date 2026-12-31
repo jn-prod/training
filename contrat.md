@@ -104,7 +104,7 @@ assumé, jour `rest` reframing vert sauf veto.
 
 - **Skill seul** : [`skills/training/SKILL.md`](skills/training/SKILL.md).
   Pas de zip, pas de parcours no-terminal créant un core.
-- **Surface** : [`llms.txt`](llms.txt) (copie publiée `docs/llms.txt`), procédure
+- **Surface** : [`docs/llms.txt`](docs/llms.txt), source unique servie sur https://training.nicolasjouanno.com/llms.txt, procédure
   en ligne pour un client qui ne lit qu'une URL, comme les autres domaines.
 - **Licences** (pattern gluten) : contenu — skill, méthode, `llms.txt`, ce
   contrat, docs — sous **CC BY 4.0** ([`LICENSE-DATA`](LICENSE-DATA)) ; code et
