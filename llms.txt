@@ -29,6 +29,7 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 - [Skill daily-read](https://raw.githubusercontent.com/jn-prod/training/master/skills/daily-read/SKILL.md) : la procédure complète au format Agent Skills (SKILL.md), distribution unique — pas de zip
 - [Contrat de données](https://raw.githubusercontent.com/jn-prod/training/master/contrat.md) : consommé/produit, marqueurs, score neutre, connexion, consentement, licences
 - [Schéma d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json) : JSON Schema du JSON normalisé présenté par l'hôte
+- [Dataset de test et démo](https://raw.githubusercontent.com/jn-prod/training/master/examples/dataset.json) : cas fictifs déclarés (vert, ambre, rouge, veto, journal absent, charge élevée, repos), sorties attendues calculées par le moteur
 - [Exemple d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.example.json) : un JSON conforme au schéma
 
 ## Méthode
