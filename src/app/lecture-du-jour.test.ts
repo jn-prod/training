@@ -51,6 +51,14 @@ describe('lectureDuJour', () => {
     expect(r.scoreProvenance).toBe('neutral-default (no journal entry)')
   })
 
+  it('rejects malformed activity objects before calculation', () => {
+    const bad = {
+      ...input,
+      activities: [{ date: TODAY, sport: 'Run', movingTimeSec: 3600, unexpected: true }],
+    }
+    expect(() => lectureDuJour(bad as unknown as TrainingInput)).toThrow(/not allowed/)
+  })
+
   it('rejects an incomplete journal day instead of measuring it', () => {
     const bad = {
       ...input,
