@@ -8,7 +8,9 @@
   "scripts": {
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
     "node": ">=20",
@@ -17,5 +19,14 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "husky": "^9.1.7"
-  }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ]
 }
