@@ -56,11 +56,13 @@ reproduit par le LLM. Le point d'entrée public est `calculateReading(input)` da
 `src/index.ts`. Il consomme le JSON normalisé `TrainingInput` et retourne un
 `DayReading`.
 
-- Si l'environnement fournit le package compilé, importe et appelle
-  `calculateReading` directement.
+- Le module compilé est servi en statique public :
+  https://training.nicolasjouanno.com/dist/index.js — importe-le dans le
+  runtime disponible (navigateur, Node, Deno) et appelle `calculateReading`.
 - Si seul un navigateur contrôlable est disponible, utilise le playground
-  `playground/` après compilation (`pnpm build`), colle l'entrée normalisée et
-  récupère la sortie JSON. Le playground exécute le même module `dist/index.js`.
+  https://training.nicolasjouanno.com/playground/, colle l'entrée normalisée
+  et récupère la sortie JSON. Le playground exécute ce même module, en local :
+  aucun serveur, aucun token, les marqueurs ne quittent pas la machine.
 - Si aucun runtime n'est accessible, ne recalcule pas les métriques à la main et
   ne prétends pas avoir exécuté le moteur. Explique que le calcul déterministe
   n'est pas disponible dans cet environnement.
