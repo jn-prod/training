@@ -52,18 +52,26 @@ ce score comme mesuré, invite à remplir le jour.
 ## 2. Exécuter le moteur partagé
 
 Le calcul métier doit être exécuté par le moteur versionné du dépôt, jamais
-reproduit par le LLM. Le point d'entrée public est `calculateReading(input)` dans
-`src/index.ts`. Il consomme le JSON normalisé `TrainingInput` et retourne un
-`DayReading`.
+reproduit par le LLM. Le point d'entrée public est `calculateReading(input)`
+dans `src/index.ts`. Il consomme le JSON normalisé `TrainingInput` et retourne
+un `DayReading`.
 
 - Si l'environnement fournit le package compilé, importe et appelle
   `calculateReading` directement.
+- Si l'agent dispose de l'URL de la fonction Supabase et d'un secret dédié dans
+  son gestionnaire de secrets, appelle `POST /functions/v1/calculate-reading`
+  avec `Authorization: Bearer <agent-id>.<secret>` et le corps
+  `{"apiVersion":1,"input":<TrainingInput>}`. Ne demande pas à l'utilisateur
+  de coller un secret dans la conversation et ne l'inclus jamais dans le
+  prompt, les logs ou les sorties.
+- Vérifie `apiVersion` et `engineVersion` dans la réponse. Si l'API répond
+  avec une erreur, si l'identifiant ou le secret ne sont pas disponibles, ou
+  si le runtime distant est inaccessible, n'invente pas de résultat : utilise
+  le moteur local si disponible, sinon explique que le calcul déterministe
+  n'est pas accessible.
 - Si seul un navigateur contrôlable est disponible, utilise le playground
   `playground/` après compilation (`pnpm build`), colle l'entrée normalisée et
   récupère la sortie JSON. Le playground exécute le même module `dist/index.js`.
-- Si aucun runtime n'est accessible, ne recalcule pas les métriques à la main et
-  ne prétends pas avoir exécuté le moteur. Explique que le calcul déterministe
-  n'est pas disponible dans cet environnement.
 
 Ne modifie pas les valeurs retournées. N'infère pas une sortie à partir des
 formules documentées. Le moteur fournit les résultats métier ; tu les expliques
