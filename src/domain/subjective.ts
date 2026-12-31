@@ -6,7 +6,7 @@ import { Markers, AthleteProfile } from './types.js'
 export function computeSubjectiveScore(
   m: Markers,
   p: AthleteProfile,
-): { score: number; lowestDrivers: string[] } {
+): { score: number; lowestDrivers: string[]; contributions: Record<string, number> } {
   const direct: [string, number][] = [
     ['sommeil', m.sommeil],
     ['recuperation', m.recuperation],
@@ -29,5 +29,6 @@ export function computeSubjectiveScore(
     .sort((a, b) => a[1] - b[1])
     .map(([k]) => k)
 
-  return { score, lowestDrivers }
+  const contributions = Object.fromEntries(parts.map(([key, value]) => [key, value])) as Record<string, number>
+  return { score, lowestDrivers, contributions }
 }
