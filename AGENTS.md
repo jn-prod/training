@@ -14,7 +14,7 @@ domain connects to nothing, holds no token, hosts no personal state.
 - Data contract (consumed/produced, markers, neutral score, licences) → [`contrat.md`](contrat.md)
 - Input schema + example → [`schemas/training-input.schema.json`](schemas/training-input.schema.json), [`schemas/training-input.example.json`](schemas/training-input.example.json)
 - The single skill → [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md)
-- Online surface → [`docs/llms.txt`](docs/llms.txt), single source, served at https://training.nicolasjouanno.com/llms.txt (root `llms.txt` is a pointer)
+- Online surface → [`llms.txt`](llms.txt), single source, served at https://training.nicolasjouanno.com/llms.txt
 
 This manifest states *rules*; the files above hold *procedures and formats*. When a rule
 needs a procedure, link to its file — don't copy it.
