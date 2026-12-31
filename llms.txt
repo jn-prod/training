@@ -22,9 +22,8 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 
 ## Méthode
 
-- [Code du domaine](https://github.com/jn-prod/training/tree/master/src/domain) : règles pures testées — TSS, PMC, score subjectif, règle de croisement, provenance et incompatibilité
 - [Dépôt](https://github.com/jn-prod/training) : sources, historique, issues
 
 ## Licences
 
-Contenu (skill, méthode, ce fichier, contrat, docs) : CC BY 4.0, attribution « Training — Nicolas Jouanno, https://github.com/jn-prod/training ». Code et schéma : MIT.
+Contenu (skill, méthode, ce fichier, contrat) : CC BY 4.0, attribution « Training — Nicolas Jouanno, https://github.com/jn-prod/training ». Code et schéma : MIT.
