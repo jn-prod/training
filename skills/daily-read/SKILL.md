@@ -68,9 +68,9 @@ ce score comme mesuré, invite à remplir le jour.
   sauf bloc de charge assumé (objectif `camp` couvrant la date) ⇒ vert ; sinon
   ambre. Jour `rest` : vert sauf veto.
 
-Si le code du domaine est disponible dans ton environnement, exécute-le sur le
-JSON présenté plutôt que de recalculer à la main ; dans les deux cas, les
-nombres et le feu viennent de ces règles — ne les écrase pas.
+Les nombres et le feu viennent de ces règles — ne les écrase pas. Montre les
+valeurs intermédiaires (TSS quotidiens, CTL/ATL/TSB, contributions) pour que
+le calcul soit vérifiable.
 
 ## 3. Écrire la lecture
 
