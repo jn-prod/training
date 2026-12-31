@@ -31,6 +31,7 @@ describe('readOfTheDaySkeleton', () => {
   it('rest-day intent: a low score is not alarming → green (unless a veto)', () => {
     const rest = { ...base, intent: 'rest' as const }
     expect(readOfTheDaySkeleton({ tsb: -5, score: 50, lowestDrivers: ['lassitude'], journal: rest, inBuildBlock: false }).light).toBe('green')
+    expect(readOfTheDaySkeleton({ tsb: -5, score: 44, lowestDrivers: [], journal: rest, inBuildBlock: false }).light).toBe('red')
     expect(readOfTheDaySkeleton({ tsb: -5, score: 50, lowestDrivers: [], journal: { ...rest, maladie: true }, inBuildBlock: false }).light).toBe('red')
   })
 })
