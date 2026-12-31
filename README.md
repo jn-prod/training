@@ -27,7 +27,7 @@ journal day triggers the declared neutral score, never presented as measured.
 
 ## Surfaces
 
-- **Skill** (the distribution): [`skills/training/SKILL.md`](skills/training/SKILL.md)
+- **Skill** (the distribution): [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md)
 - **Online procedure** for a client that reads one URL: [`docs/llms.txt`](docs/llms.txt) — canonique sur https://training.nicolasjouanno.com/llms.txt
 - **Data contract**: [`contrat.md`](contrat.md) — consumed, produced, markers,
   neutral score, connection, consent, licences

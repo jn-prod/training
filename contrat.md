@@ -102,7 +102,7 @@ assumé, jour `rest` reframing vert sauf veto.
 
 ## Distribution et licences
 
-- **Skill seul** : [`skills/training/SKILL.md`](skills/training/SKILL.md).
+- **Skill seul** : [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md).
   Pas de zip, pas de parcours no-terminal créant un core.
 - **Surface** : [`docs/llms.txt`](docs/llms.txt), source unique servie sur https://training.nicolasjouanno.com/llms.txt, procédure
   en ligne pour un client qui ne lit qu'une URL, comme les autres domaines.

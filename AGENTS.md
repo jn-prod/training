@@ -13,7 +13,7 @@ domain connects to nothing, holds no token, hosts no personal state.
 **Reference files — read the source, never restate it here (DRY):**
 - Data contract (consumed/produced, markers, neutral score, licences) → [`contrat.md`](contrat.md)
 - Input schema + example → [`schemas/training-input.schema.json`](schemas/training-input.schema.json), [`schemas/training-input.example.json`](schemas/training-input.example.json)
-- The single skill → [`skills/training/SKILL.md`](skills/training/SKILL.md)
+- The single skill → [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md)
 - Online surface → [`docs/llms.txt`](docs/llms.txt), single source, served at https://training.nicolasjouanno.com/llms.txt (root `llms.txt` is a pointer)
 
 This manifest states *rules*; the files above hold *procedures and formats*. When a rule
@@ -29,7 +29,7 @@ needs a procedure, link to its file — don't copy it.
 | `src/app/` | `lectureDuJour(input)`: normalized JSON in, dated read out | Pure composition of the domain |
 | `src/ports/use-cases.ts` | Contract types: `TrainingInput` (consumed), `DayReading` (produced) | Change deliberately, with `contrat.md` + schema |
 | `src/host/` | Pure translation help for the host (e.g. Strava-shaped activity → normalized activity) | No connection, no token; the host connects |
-| `skills/training/` | The single skill | Distribution is the skill alone |
+| `skills/daily-read/` | The single skill | Distribution is the skill alone |
 | `schemas/` | Input JSON Schema + example | Versioned with the contract |
 
 There is no adapter layer: a new provider is a translation the host performs
