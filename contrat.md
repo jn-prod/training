@@ -34,13 +34,12 @@ Un seul objet JSON normalisé, présenté par l'hôte, conforme à
   peut être vide. Un objectif `camp` couvrant `date` = bloc de charge assumé.
 
 Le domaine ne lit aucun fichier à chemin fixe, n'appelle aucune API, ne détient
-aucun token, n'héberge aucun état personnel. Le mapping pur d'un provider
-(ex. forme Strava → activité normalisée, `src/host/strava-mapping.ts`) est une
-aide de traduction côté hôte, pas un adaptateur du domaine : il n'y a pas de
-« new provider = add an adapter » côté domaine. Le code qui consomme l'entrée
-est `src/app/lecture-du-jour.ts` sur le domaine pur `src/domain/`.
+aucun token, n'héberge aucun état personnel. La traduction d'un provider (ex. forme Strava → activité normalisée) est
+faite par le LLM hôte avant de présenter le JSON : il n'y a pas de
+« new provider = add an adapter » côté domaine. Les constantes de calcul
+vivent dans le skill `daily-read`, ce contrat et `llms.txt`.
 
-### Marqueurs du journal (relevés dans le code, `src/domain/types.ts`)
+### Marqueurs du journal
 
 Tous requis, entiers 1–5 :
 
@@ -53,7 +52,7 @@ Tous requis, entiers 1–5 :
   Drivers dominants = contributions ≤ 0,5.
 - `blessure` ou `maladie` = veto rouge absolu, quels que soient les chiffres.
 
-### Score neutre (relevé dans `src/app/lecture-du-jour.ts`)
+### Score neutre
 
 Aucun jour de journal à `date` ⇒ marqueurs neutres **tous à 3**,
 `intent: training`, `blessure/maladie: false`, narrative vide, et
@@ -83,7 +82,7 @@ approbation de l'utilisateur. Le domaine ne stocke rien :
 }
 ```
 
-Règles de calcul (code `src/domain/`, constantes d'époque application) :
+Règles de calcul (constantes d'époque application) :
 TSS par repli `providedTss` compatible > puissance > hrTSS > session-RPE, une
 valeur provider incompatible n'est prise qu'en dernier recours et reste
 signalée ; CTL/ATL en EWMA (constantes 42/7 jours), TSB lu sur la veille ;
