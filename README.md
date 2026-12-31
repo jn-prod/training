@@ -16,6 +16,9 @@ Training uses an external-memory model and a **shared deterministic engine**:
 - The same compiled ES module is used in the browser and in server/agent
   runtimes. The browser playground in `playground/` is a thin client of that
   module, not a second implementation.
+- A private Supabase Edge Function exposes the same engine to remote agents.
+  The HTTP adapter authenticates the agent and validates the request; it does
+  not implement business calculations or persist user data.
 - The host explains the returned reading and proposes it for external-memory
   write. Nothing is stored by the engine; writing requires user approval.
 
@@ -34,18 +37,33 @@ pnpm build
 ```
 
 After `pnpm build`, serve the repository root with a static HTTP server and
-open `/playground/` to execute the shared engine in a browser. The playground
-accepts the normalized JSON input and returns the engine's JSON output.
+open `/playground/` to execute the shared engine in a browser.
+
+## Private agent API
+
+The Supabase Edge Function is `POST /functions/v1/calculate-reading`. Its
+request body contains `apiVersion: 1` and an `input` matching
+`TrainingInput`. It returns `apiVersion`, `engineVersion`, and the engine
+result.
+
+Each agent uses a dedicated bearer credential in the form
+`agent-id.raw-secret`. Configure `TRAINING_AGENT_KEYS_JSON` as a Supabase
+function secret, mapping agent IDs to SHA-256 hashes of their secrets. Keep
+the raw secret only in the agent's secret store. Never embed it in browser
+code, skills, repository files, or logs. See
+[`supabase/functions/calculate-reading/README.md`](supabase/functions/calculate-reading/README.md)
+for local setup and deployment.
+
+The function has no database dependency and does not fetch Strava or other
+provider data. The agent remains responsible for collecting and normalizing
+the input before calling the endpoint.
 
 ## Surfaces
 
-- **Skill** (the distribution): [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md)
-- **Online procedure** for a client that reads one URL: [`llms.txt`](llms.txt) — canonique sur https://training.nicolasjouanno.com/llms.txt
-- **Data contract**: [`contrat.md`](contrat.md) — consumed, produced, markers,
-  neutral score, connection, consent, licences
+- **Skill**: [`skills/daily-read/SKILL.md`](skills/daily-read/SKILL.md)
+- **Online procedure**: [`llms.txt`](llms.txt) — canonique sur https://training.nicolasjouanno.com/llms.txt
+- **Data contract**: [`contrat.md`](contrat.md)
 - **Input schema**: [`schemas/training-input.schema.json`](schemas/training-input.schema.json)
-  (+ [example](schemas/training-input.example.json))
-
 
 ## License
 
