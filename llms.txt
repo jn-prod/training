@@ -9,8 +9,14 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 1. Lisez, dans la mémoire externe déclarée par l'utilisateur, son profil (FC max, normales faim/soif, seuil/FTP si connus), ses activités (~200 jours si disponibles), son journal (7 derniers jours et aujourd'hui) et ses objectifs. Ne connectez rien au nom du domaine, ne demandez aucun token : la connexion et le consentement d'accès relèvent de vous et de l'utilisateur.
 2. Traduisez en JSON normalisé conforme au schéma (section Outils) : activités en `date/sport/movingTimeSec` (+ `avgHr`, `power`, `np`, `rpe`, `providedTss` avec provenance ; une valeur provider de définition différente, ex. relative effort, est marquée `incompatible: true`). Journal : `intent`, 7 marqueurs entiers 1–5 (`sommeil`, `recuperation`, `lassitude`, `humeur`, `stress` directs, 5 = meilleur ; `faim`, `soif` en écart à la normale personnelle), `blessure`, `maladie`, `narrative`.
 3. Jour de journal absent ou incomplet : n'inventez pas de marqueurs. Score neutre déclaré (marqueurs tous à 3, provenance `neutral-default (no journal entry)`), dit plainement, jamais présenté comme mesuré.
-4. Calculez : TSS par repli (fourni compatible > puissance > hrTSS > session-RPE), CTL/ATL exponentiels (42/7 jours), TSB de la veille ; score de disponibilité = moyenne des 7 contributions (directs `m/5`, faim/soif `1 − |x − normale| / 4`) × 100.
-5. Appliquez la règle de croisement : blessure ou maladie = rouge toujours ; score < 45 rouge, < 60 jamais vert ; score ≥ 80 et TSB ≥ 0 vert ; score ≥ 80 et TSB < −25 ambre sauf bloc de charge assumé ; jour de repos vert sauf veto. Le subjectif borne l'objectif : des jambes fraîches n'écrasent pas un corps qui dit non.
+4. Exécutez le moteur partagé via `calculateReading(input)` (point d'entrée
+   `src/index.ts`). Utilisez le module compilé `dist/index.js` dans le runtime
+   disponible. Si seul un navigateur contrôlable est disponible, le playground
+   `playground/` exécute ce même module après `pnpm build`.
+5. Ne recalculez jamais les métriques ni le feu à la main. Si aucun runtime
+   n'est accessible, signalez que le calcul déterministe n'a pas pu être exécuté.
+   Expliquez la sortie du moteur, ses provenances et les éventuelles données
+   manquantes ; ne modifiez pas sa décision.
 6. Répondez : feu, forme (TSB, bande, provenance), disponibilité (score, provenance, drivers), le pourquoi (chiffres × récit récent), un point de vigilance. Éducatif, jamais prescriptif, jamais « coach ». Proposez d'écrire la lecture datée dans la mémoire externe, et n'écrivez que sur approbation.
 
 ## Outils
@@ -22,9 +28,10 @@ Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné ce
 
 ## Méthode
 
-- [Code du domaine](https://github.com/jn-prod/training/tree/master/src/domain) : règles pures testées — TSS, PMC, score subjectif, règle de croisement, provenance et incompatibilité
+- [Moteur partagé](https://github.com/jn-prod/training/tree/master/src) : calculs métier TypeScript, tests et point d'entrée `calculateReading`
+- [Playground navigateur](https://github.com/jn-prod/training/tree/master/playground) : interface statique exécutant le module compilé partagé
 - [Dépôt](https://github.com/jn-prod/training) : sources, historique, issues
 
 ## Licences
 
-Contenu (skill, méthode, ce fichier, contrat, docs) : CC BY 4.0, attribution « Training — Nicolas Jouanno, https://github.com/jn-prod/training ». Code et schéma : MIT.
+Contenu (skill, méthode, ce fichier, contrat) : CC BY 4.0, attribution « Training — Nicolas Jouanno, https://github.com/jn-prod/training ». Code et schéma : MIT.

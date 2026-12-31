@@ -49,28 +49,25 @@ déclenche le score neutre déclaré (marqueurs tous à 3, provenance
 `neutral-default (no journal entry)`) : dis-le plainement, ne présente jamais
 ce score comme mesuré, invite à remplir le jour.
 
-## 2. Calculer la lecture (déterministe, ne pas réinventer)
+## 2. Exécuter le moteur partagé
 
-- **TSS par activité**, par repli : `providedTss` compatible, sinon puissance
-  (`heures × (np/ftp)² × 100`), sinon hrTSS (`heures × (avgHr/thresholdHr)² × 100`),
-  sinon session-RPE (table par heure : RPE 1→20, 2→30, 3→40, 4→50, 5→60, 6→70,
-  7→80, 8→100, 9→120, 10→140). Un `providedTss` incompatible n'est pris qu'en
-  dernier recours et reste signalé dans la provenance.
-- **Forme** : CTL/ATL en moyennes exponentielles (constantes 42 et 7 jours) sur
-  les TSS quotidiens, TSB = CTL − ATL **de la veille**. Bandes : > 15 frais,
-  −10 à 15 entraînement optimal, −30 à −10 charge productive, < −30
-  surmenage.
-- **Score de disponibilité** : moyenne × 100 des 7 contributions — directs en
-  `m/5`, `faim`/`soif` en `1 − |x − normale| / 4`. Drivers = contributions ≤ 0,5.
-- **Règle de croisement** — le subjectif borne l'objectif : `blessure` ou
-  `maladie` ⇒ rouge, toujours. Score < 45 ⇒ rouge ; < 60 ⇒ jamais vert ;
-  ≥ 80 et TSB ≥ 0 ⇒ vert ; ≥ 80 et TSB < −25 ⇒ ambre (fatigue cachée supposée),
-  sauf bloc de charge assumé (objectif `camp` couvrant la date) ⇒ vert ; sinon
-  ambre. Jour `rest` : vert sauf veto.
+Le calcul métier doit être exécuté par le moteur versionné du dépôt, jamais
+reproduit par le LLM. Le point d'entrée public est `calculateReading(input)` dans
+`src/index.ts`. Il consomme le JSON normalisé `TrainingInput` et retourne un
+`DayReading`.
 
-Si le code du domaine est disponible dans ton environnement, exécute-le sur le
-JSON présenté plutôt que de recalculer à la main ; dans les deux cas, les
-nombres et le feu viennent de ces règles — ne les écrase pas.
+- Si l'environnement fournit le package compilé, importe et appelle
+  `calculateReading` directement.
+- Si seul un navigateur contrôlable est disponible, utilise le playground
+  `playground/` après compilation (`pnpm build`), colle l'entrée normalisée et
+  récupère la sortie JSON. Le playground exécute le même module `dist/index.js`.
+- Si aucun runtime n'est accessible, ne recalcule pas les métriques à la main et
+  ne prétends pas avoir exécuté le moteur. Explique que le calcul déterministe
+  n'est pas disponible dans cet environnement.
+
+Ne modifie pas les valeurs retournées. N'infère pas une sortie à partir des
+formules documentées. Le moteur fournit les résultats métier ; tu les expliques
+et les présentes à l'utilisateur.
 
 ## 3. Écrire la lecture
 
