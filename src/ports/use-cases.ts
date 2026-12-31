@@ -16,11 +16,16 @@ export interface TrainingInput {
 // Output contract: a dated read, proposed to the user's external memory and
 // written by the host on the user's approval. The domain stores nothing.
 export interface DayReading {
+  engineVersion: string
   date: string
+  dailyTss: Record<string, number>
+  ctl: number
+  atl: number
   light: Light
   tsb: number
   tsbProvenance: string
   score: number
+  scoreContributions: Record<string, number>
   scoreProvenance: string
   reason: string
   vigilance: string
