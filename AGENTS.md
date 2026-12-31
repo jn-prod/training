@@ -4,11 +4,11 @@ Operating manifest for AI agents (and humans) working on **training**.
 Read natively by Codex, Gemini CLI, Copilot, Cursor, etc.; Claude Code loads it via the
 `@AGENTS.md` import in `CLAUDE.md` (Claude Code reads CLAUDE.md, not AGENTS.md).
 
-Training is a **competence only**, on the external-memory model: the user declares
-their sources to their LLM, the host LLM connects, reads the external memory,
-translates it into a normalized JSON and presents it; the domain returns a dated
-read, proposed to the external memory and written by the host on approval. The
-domain connects to nothing, holds no token, hosts no personal state.
+Training uses an **external-memory model**: the user declares their sources to
+the host LLM, which collects and normalizes the data. The LLM calls the shared,
+pure TypeScript engine; the engine returns a dated reading. The host explains
+and proposes the reading for external-memory write on user approval. The engine
+connects to nothing, holds no token and stores no personal state.
 
 **Reference files — read the source, never restate it here (DRY):**
 - Data contract (consumed/produced, markers, neutral score, licences) → [`contrat.md`](contrat.md)
@@ -25,15 +25,22 @@ needs a procedure, link to its file — don't copy it.
 
 | Path | Role | Rule |
 |------|------|------|
-| `skills/daily-read/` | The single skill | Distribution is the skill alone |
+| `src/domain/` | Pure métier calculations and decision rules | Single source of truth; tests required |
+| `src/app/` | `lectureDuJour(input)` orchestration | Pure composition of domain functions |
+| `src/ports/` | Input/output TypeScript contract | Keep aligned with `contrat.md` and schema |
+| `src/host/` | Pure provider mapping helpers | No network, token or state |
+| `src/index.ts` | Public engine entry point | Shared by browser and server runtimes |
+| `playground/` | Static browser runner | Executes built `dist/index.js` |
+| `skills/daily-read/` | LLM orchestration instructions | Calls the engine; never recalculates |
 | `schemas/` | Input JSON Schema + example | Versioned with the contract |
 
-There is no adapter layer: a new provider is a translation the host performs
-before presenting the JSON, not code added to the domain.
+The runtime is hybrid: browser and server/agent consumers use the same compiled
+module. A provider adapter translates source data into the normalized input; it
+does not duplicate domain calculations.
 
 ### Calibration constants are founder-owned
 
-The calculations and the crossing rule live in the skill, `contrat.md` and `llms.txt` — changing them is a deliberate, gated act requiring explicit founder authorization. The score thresholds (45 / 60 / 80), the TSB bands, the per-athlete threshold and FTP, the
+The calculations and crossing rule live in `src/domain/`; the skill, `contrat.md` and `llms.txt` describe how to invoke and interpret them. Changing the rules is a deliberate, gated act requiring explicit founder authorization. The score thresholds (45 / 60 / 80), the TSB bands, the per-athlete threshold and FTP, the
 `faimNormal`/`soifNormal` baselines — these are **calibrated by the founder against real
 data**, not invented by an agent. The current values are the **official v1 defaults**
 (founder decision 2026-07-03), to be refined against real data during the beta.
@@ -55,7 +62,7 @@ data**, not invented by an agent. The current values are the **official v1 defau
 - **Consent:** access consent to the user's sources belongs to the external memory and
   the host LLM. The domain keeps no consent registry; it only knows action approval in
   conversation (write the proposed read, or not).
-- **Zero infra:** no server, no telemetry, no network calls, no token, no stored state.
+- **Runtime:** no backend is required. The shared engine is pure and has no network calls, token or stored state; browser and server/agent adapters execute the same module.
 - **License:** code and schema MIT (`LICENSE`), content CC BY 4.0 (`LICENSE-DATA`). The moat is the method and the voice — not the code.
 - **Data contract:** external-memory model — see `contrat.md` (normalized JSON presented by the host LLM, skill-only distribution, `llms.txt` surface).
 
